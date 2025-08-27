@@ -1,0 +1,70 @@
+<UserControl
+	xmlns="https://github.com/avaloniaui"
+	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:vm="clr-namespace:ProductManager.ViewModels"
+	xmlns:m="clr-namespace:ProductManager.Models"
+             x:Class="ProductManager.Views.ProductListView"
+             x:DataType="vm:ProductListViewModel">
+	<DockPanel Margin="10">
+		<StackPanel Orientation="Horizontal"
+                DockPanel.Dock="Top"
+                Margin="0 0 0 10"
+                Spacing="5">
+			<Button CornerRadius="5" Padding="10,5" FontSize="18" FontWeight="SemiBold" Content="Add Product" Command="{Binding AddCommand}" >
+				<Button.Resources>
+					<SolidColorBrush x:Key="ButtonBackground" Color="LightGray"/>
+					<SolidColorBrush x:Key="ButtonForeground" Color="Black"/>
+					<SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Gray"/>
+					<SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="Black"/>
+				</Button.Resources>
+			</Button>
+
+			<Button CornerRadius="5" Padding="10,5" FontSize="18" FontWeight="SemiBold" Content="Edit Product" Command="{Binding EditCommand}">
+				<Button.Resources>
+					<SolidColorBrush x:Key="ButtonBackground" Color="LightGray"/>
+					<SolidColorBrush x:Key="ButtonForeground" Color="Black"/>
+					<SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="Gray"/>
+					<SolidColorBrush x:Key="ButtonForegroundPointerOver" Color="Black"/>
+					<SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="Gray"/>
+        			<SolidColorBrush x:Key="ButtonForegroundDisabled" Color="Black"/>
+				</Button.Resources>
+			</Button>
+
+			<Button CornerRadius="5" Padding="10,5" FontSize="18" FontWeight="SemiBold" Content="Delete Product" Command="{Binding DeleteCommand}">
+				<Button.Resources>
+					<SolidColorBrush x:Key="ButtonBackground" Color="Red"/>
+					<SolidColorBrush x:Key="ButtonForeground" Color="White"/>
+					<SolidColorBrush x:Key="ButtonBackgroundPointerOver" Color="LightCoral"/>
+					<SolidColorBrush x:Key="ButtonBackgroundDisabled" Color="Gray"/>
+        			<SolidColorBrush x:Key="ButtonForegroundDisabled" Color="Black"/>
+				</Button.Resources>
+			</Button>
+
+		</StackPanel>
+    
+		<TextBlock DockPanel.Dock="Top" FontSize="15" Margin="0 16" Foreground="LightGray" Text="{Binding Products.Count, StringFormat='Total products: {0}'}"/>
+		<Border CornerRadius="5" ClipToBounds="True">
+			<DataGrid ItemsSource="{Binding Products}"
+			SelectedItem="{Binding SelectedProduct, Mode=TwoWay}"
+			AutoGenerateColumns="False"
+				GridLinesVisibility="All"
+				IsReadOnly="True"
+				SelectionMode="Single">
+				<DataGrid.Styles>
+					<Style Selector="DataGridCell TextBlock">
+						<Setter Property="FontSize" Value="18"/>
+						<Setter Property="FontWeight" Value="SemiBold"/>
+						<Setter Property="Padding" Value="0,10"/>
+					</Style>
+				</DataGrid.Styles>
+				
+
+				<DataGrid.Columns>
+					<DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="auto" MaxWidth="300"/>
+					<DataGridTextColumn Header="Price" Binding="{Binding Price}" Width="auto" MaxWidth="100"/>
+					<DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" />
+				</DataGrid.Columns>
+			</DataGrid>
+		</Border>
+	</DockPanel>
+</UserControl>

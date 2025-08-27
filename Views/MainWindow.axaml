@@ -1,0 +1,11 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:ProductManager.ViewModels"
+        x:Class="ProductManager.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Width="900" Height="800"
+        Title="Product Manager"
+        Background="#0d0d0d"
+        >
+  <ContentControl Content="{Binding CurrentViewModel}"/>
+</Window>
